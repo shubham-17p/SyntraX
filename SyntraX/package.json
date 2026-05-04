@@ -1,0 +1,74 @@
+{
+  "name": "syntrax",
+  "displayName": "SyntraX",
+  "description": "SyntraX: All-in-one AI coding assistant to create, scan, analyze, debug, fix, and delete code using natural language chat",
+  "version": "1.0.0",
+  "publisher": "shubham-patel",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ai",
+    "ai coding assistant",
+    "code generator",
+    "code analysis",
+    "debugging",
+    "gemini ai",
+    "developer tools",
+    "syntrax"
+  ],
+  "author": {
+    "name": "Shubham Patel"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shubham-17p/SyntraX"
+  },
+  "homepage": "https://github.com/shubham-17p/SyntraX#readme",
+  "bugs": {
+    "url": "https://github.com/shubham-17p/SyntraX/issues"
+  },
+
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "syntrax.openChat",
+        "title": "SyntraX: Open Chat"
+      },
+      {
+        "command": "syntrax.setApiKey",
+        "title": "SyntraX: Set Gemini API Key"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "syntrax-bar",
+          "title": "SyntraX",
+          "icon": "$(eye)"
+        }
+      ]
+    },
+    "views": {
+      "syntrax-bar": [
+        {
+          "type": "webview",
+          "id": "syntrax.chatView",
+          "name": "SyntraX"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.0.0"
+  }
+}
